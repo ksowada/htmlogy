@@ -10,7 +10,7 @@ import './InputInfo.css'
  * @property {InputVar_props} [en] enable of this
  * @property {string} [label]
  * @property {string[]} [actions]
- * @property {any} [subs]
+ * @property {any} [subs] further functions; with menuOnly:true a sub has its value and listeners, but gets no button
  */
 /**
  * @typedef Action_props2
@@ -133,7 +133,9 @@ class InputInfo extends InputVar {
 		const subs = props.subs
 		for (var key in subs) {
 			if (Object.hasOwn(subs,key)) {
-				this.vars[key] = this.vars_subs[key] = (new InputVar({storeEn:this.props.storeEn,...props.subs[key]},this,[this.ids,key]).dom(parentHtml,props.subs[key]))
+				const sub = new InputVar({storeEn:this.props.storeEn,...subs[key]},this,[this.ids,key])
+				if (!subs[key].menuOnly) sub.dom(parentHtml,subs[key])
+				this.vars[key] = this.vars_subs[key] = sub
 			}
 		}
 
