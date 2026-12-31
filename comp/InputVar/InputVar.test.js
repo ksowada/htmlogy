@@ -156,7 +156,7 @@ describe('InputVar',() => {
 				expect(input.val).to.eql('')
 			})
 			it('outerHTML',() => {
-				expect(parentHtml.el.innerHTML).to.eql('<button class="btn btn-active btn-secondary someclass"><span>reset!</span></button>')
+				expect(parentHtml.el.innerHTML).to.eql('<button class="btn btn-active btn-secondary someclass" value=""><span>reset!</span></button>')
 			})
 		})
 	})

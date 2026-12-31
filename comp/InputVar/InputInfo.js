@@ -10,7 +10,7 @@ import './InputInfo.css'
  * @property {InputVar_props} [en] enable of this
  * @property {string} [label]
  * @property {string[]} [actions]
- * @property {any} [subs]
+ * @property {any} [subs] further functions; with menuOnly:true a sub has its value and listeners, but gets no button
  */
 /**
  * @typedef Action_props2
@@ -104,7 +104,7 @@ class InputInfo extends InputVar {
 		 * @type InputVar
 		 */
 		const enVal = (!props.en || props.en.val)
-		const enProps = Obj.defaults(props.en,{en:'bit',val:enVal,storeEn:this.props.storeEn})
+		const enProps = Obj.defaults(props.en,{kind:'bit',val:enVal,storeEn:this.props.storeEn})
 		this.vars.en = new InputVar(enProps,this,[this.ids,'en'])
 		this.vars.en.on(undefined,this.enChanged.bind(this))
 
@@ -114,7 +114,8 @@ class InputInfo extends InputVar {
 			if (props.en == false) btnAtts = {atts:{disabled:'true'}}
 			this.vars.en.dom(parentHtml,{kind:'bit',label:props.label,...props.en,...btnAtts})
 			parentHtml = this.ui.form = parentHtml.add({html:'span',css:'enableble'})
-			args = Obj.omit(args, 'label') // label is already mounted here
+			args.label = '' // label is already mounted on the enable button
+			this.props.label = ''
 		}
 
 		if (this.get()!==undefined && props.val!==null) {
@@ -124,7 +125,7 @@ class InputInfo extends InputVar {
 		const actions = props.actions
 		if (actions) {
 			actions.forEach(key => {
-				this.vars_actions[key] = (new InputVar({storeEn:this.props.storeEn},this,[this.ids,key]).dom(parentHtml,this.action_subs[key]))
+				this.vars[key] = this.vars_actions[key] = (new InputVar({storeEn:this.props.storeEn,...this.action_subs[key]},this,[this.ids,key]).dom(parentHtml,this.action_subs[key]))
 			})
 		}
 
@@ -132,7 +133,9 @@ class InputInfo extends InputVar {
 		const subs = props.subs
 		for (var key in subs) {
 			if (Object.hasOwn(subs,key)) {
-				this.vars_subs[key] = (new InputVar({storeEn:this.props.storeEn},this,[this.ids,key]).dom(parentHtml,props.subs[key]))
+				const sub = new InputVar({storeEn:this.props.storeEn,...subs[key]},this,[this.ids,key])
+				if (!subs[key].menuOnly) sub.dom(parentHtml,subs[key])
+				this.vars[key] = this.vars_subs[key] = sub
 			}
 		}
 
@@ -146,6 +149,7 @@ class InputInfo extends InputVar {
 	getSubVal(key) {
 		if (Object.hasOwn(this.vars_actions, key)) return this.vars_actions[key].get()
 		if (Object.hasOwn(this.vars_subs, key)) return this.vars_subs[key].get()
+		if (this.vars && Object.hasOwn(this.vars, key)) return this.vars[key].get()
 		if (key=='en') return this.vars['en'].get()
 		return this.get(key)
 	}

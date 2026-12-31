@@ -60,6 +60,7 @@ describe('InputInfo',() => {
 		})
 	})
 	describe('dom for evt with label',() => {
+		localStorage.clear() // all variables without ids share their stored value
 		create_dom(domContent)
 		const input = new InputInfo({kind:'evt',label:'reset!',change:undefined,css:'btn btn-active btn-secondary'})
 		const parentHtml = new Html({parent:{id:myId},html:'div'})
@@ -67,7 +68,7 @@ describe('InputInfo',() => {
 
 		// have to store vars here in it, it was another content from HtmlSelectTest
 		it('innerHTML',() => {
-			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><button class="btn btn-active btn-secondary someclass InputVar"><span>reset!</span></button></div>')
+			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><button class="btn btn-active btn-secondary someclass InputVar" value=""><span>reset!</span></button></div>')
 		})
 	})
 })
