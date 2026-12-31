@@ -307,10 +307,10 @@ class InputVar extends Model {
 	}
 	/**
 	 * sets the value of the DOM element, if already existing
-	 * @param {any} val a value to set in DOM element
+	 * @param {any} [val] a value to set in DOM element, default is value of Model, as Model calls it without parameter
 	 * @private
 	 */
-	setDom(val) {
+	setDom(val=this.val) {
 		if (this.html) {
 			if (this.props.kind === 'select' && Arr.is(val)) {
 				this.html.removeChilds()

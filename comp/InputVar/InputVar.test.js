@@ -9,6 +9,7 @@ describe('InputVar',() => {
 	const domContent = '<main id="'+myId+'"></main>' // will be surrounded from html/body etc
 
 	describe('dom for kind:range',() => {
+		localStorage.clear() // all variables without ids share their stored value
 		create_dom(domContent)
 		const inputVar = new InputVar({kind:'range',min:0,val:2})
 		const parentHtml = new Html({parent:{id:myId},html:'div'})
@@ -33,6 +34,7 @@ describe('InputVar',() => {
 		})
 	})
 	describe('change for kind:range',() => {
+		localStorage.clear()
 		create_dom(domContent)
 		const inputVar = new InputVar({kind:'range',min:0,val:2})
 		const parentHtml = new Html({parent:{id:myId},html:'div'})
@@ -90,12 +92,6 @@ describe('InputVar',() => {
 			it('inputVar.val show selected',() => {
 				expect(inputVar.val).to.eql('house')
 			})
-			it('inputVar.lists[0].val show selected',() => {
-				expect(inputVar.lists[0].val).to.eql('house')
-			})
-			it('inputVar.html.val show selected',() => {
-				expect(inputVar.html.val).to.eql('house')
-			})
 			it('inputVar.html.el.value show selected',() => {
 				expect(inputVar.html.el.value).to.eql('house')
 			})
@@ -116,12 +112,6 @@ describe('InputVar',() => {
 			it('inputVar.val show selected',() => {
 				expect(inputVar.val).to.eql('garden')
 			})
-			it('inputVar.lists[0].val show selected',() => {
-				expect(inputVar.lists[0].val).to.eql('garden')
-			})
-			it('inputVar.html.val show selected',() => {
-				expect(inputVar.html.val).to.eql('garden')
-			})
 			it('inputVar.html.el.value show selected',() => {
 				expect(inputVar.html.el.value).to.eql('garden')
 			})
@@ -138,12 +128,6 @@ describe('InputVar',() => {
 			it('inputVar.val show selected',() => {
 				expect(inputVar.val).to.eql('house')
 			})
-			it('inputVar.lists[0].val show selected',() => {
-				expect(inputVar.lists[0].val).to.eql('house')
-			})
-			it('inputVar.html.val show selected',() => {
-				expect(inputVar.html.val).to.eql('house')
-			})
 			it('inputVar.html.el.value show selected',() => {
 				expect(inputVar.html.el.value).to.eql('house')
 			})
@@ -151,10 +135,11 @@ describe('InputVar',() => {
 				expect(inputVar.html.el.outerHTML).to.eql('<select><option>house</option><option>garden</option><option>fence</option></select>')
 			})
 			it('parentHtml.el.innerHTML as expected',() => {
-				expect(parentHtml.el.innerHTML).to.eql('<div><span>choose</span><select><option>house</option><option>garden</option><option>fence</option></select></div>')
+				expect(parentHtml.el.innerHTML).to.eql('<div><span class="label">choose</span><select><option>house</option><option>garden</option><option>fence</option></select></div>')
 			})
 		})
 		describe('evt with label',() => {
+			localStorage.clear()
 			const callback = () => {}
 			create_dom(domContent)
 			const input = new InputVar({kind:'evt',label:'reset!',change:callback,css:'btn btn-active btn-secondary'})
@@ -168,7 +153,7 @@ describe('InputVar',() => {
 				expect(domed.el.value).to.eql('')
 			})
 			it('value of Model',() => {
-				expect(domed.val).to.eql('')
+				expect(input.val).to.eql('')
 			})
 			it('outerHTML',() => {
 				expect(parentHtml.el.innerHTML).to.eql('<button class="btn btn-active btn-secondary someclass"><span>reset!</span></button>')

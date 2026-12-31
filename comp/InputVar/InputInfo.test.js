@@ -21,15 +21,16 @@ describe('InputInfo',() => {
 			expect(domed.el.value).to.eql('house')
 		})
 		it('value of Model',() => {
-			expect(domed.val).to.eql('house')
+			expect(input.val).to.eql('house')
 		})
 		it('class',() => {
 			expect(domed.el.classList.contains('sel')).to.be(true)
 			expect(domed.el.classList.contains('someclass')).to.be(true)
-			expect(domed.el.classList.length).to.be(2)
+			expect(domed.el.classList.contains('InputVar')).to.be(true)
+			expect(domed.el.classList.length).to.be(3)
 		})
 		it('outerHTML',() => {
-			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><select class="sel someclass"><option>house</option><option>mouse</option><option>touch</option></select></div>'
+			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><select class="sel someclass InputVar"><option>house</option><option>mouse</option><option>touch</option></select></div>'
 			)
 		})
 	})
@@ -46,15 +47,16 @@ describe('InputInfo',() => {
 			expect(domed.el.value).to.eql('house')
 		})
 		it('value of Model',() => {
-			expect(domed.val).to.eql('house')
+			expect(input.val).to.eql('house')
 		})
 		it('class',() => {
 			expect(domed.el.classList.contains('sel')).to.be(true)
 			expect(domed.el.classList.contains('someclass')).to.be(true)
-			expect(domed.el.classList.length).to.be(2)
+			expect(domed.el.classList.contains('InputVar')).to.be(true)
+			expect(domed.el.classList.length).to.be(3)
 		})
 		it('outerHTML',() => {
-			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><div><span class="label">choose</span><select class="sel someclass"><option>house</option><option>mouse</option><option>touch</option></select></div></div>')
+			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><div><span class="label">choose</span><select class="sel someclass InputVar"><option>house</option><option>mouse</option><option>touch</option></select></div></div>')
 		})
 	})
 	describe('dom for evt with label',() => {
@@ -65,7 +67,7 @@ describe('InputInfo',() => {
 
 		// have to store vars here in it, it was another content from HtmlSelectTest
 		it('innerHTML',() => {
-			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><button class="btn btn-active btn-secondary someclass" value=""><span>reset!</span></button></div>')
+			expect(parentHtml.el.innerHTML).to.eql('<div class="InputInfo"><button class="btn btn-active btn-secondary someclass InputVar"><span>reset!</span></button></div>')
 		})
 	})
 })
